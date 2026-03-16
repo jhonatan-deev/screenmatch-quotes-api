@@ -2,6 +2,8 @@ package com.screenmactchphrases.phrases.model;
 
 import jakarta.persistence.*;
 
+import java.util.List;
+
 @Entity
 @Table(name = "series")
 public class Serie {
@@ -9,16 +11,20 @@ public class Serie {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String titulo;
+    private String poster;
     private String personagem;
     private String frase;
-    private String poster;
+
+    @OneToMany(mappedBy = "serie")
+    private List<Frases> frases;
 
     public Serie() {}
-    public Serie(String titulo, String personagem, String frase, String poster) {
+    public Serie(String titulo, String poster,  String personagem, String frase) {
         this.titulo = titulo;
+        this.poster = poster;
         this.personagem = personagem;
         this.frase = frase;
-        this.poster = poster;
+
     }
 
     public Long getId() {
@@ -29,6 +35,10 @@ public class Serie {
         return titulo;
     }
 
+    public String getPoster() {
+        return poster;
+    }
+
     public String getPersonagem() {
         return personagem;
     }
@@ -37,7 +47,21 @@ public class Serie {
         return frase;
     }
 
-    public String getPoster() {
-        return poster;
+    public void setTitulo(String titulo) {
+        this.titulo = titulo;
+    }
+
+
+    public void setPoster(String poster) {
+        this.poster = poster;
+    }
+
+    public void setFrase(String frase) {
+        this.frase = frase;
+    }
+
+    public void setPersonagem(String personagem) {
+        this.personagem = personagem;
     }
 }
+
